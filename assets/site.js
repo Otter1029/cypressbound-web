@@ -1,5 +1,4 @@
-/* CypressBound marketing site — mobile nav, tour tabs, hex copy, draft waitlist guard.
-   Zero external services, zero network calls. DRAFT-ONLY · $0 local build. */
+/* CypressBound marketing site — mobile nav, tour tabs, hex copy, inquiry form mailto helper. */
 (function () {
   "use strict";
 
@@ -29,42 +28,35 @@
     var next = document.getElementById("tour-next");
 
     function indexOfKey(key) {
-      for (var i = 0; i < panels.length; i++) { if (panels[i] && panels[i].getAttribute("data-key") === key) return i; }
+      for (var i = 0; i < panels.length; i++) {
+        if (panels[i] && panels[i].getAttribute("data-key") === key) return i;
+      }
       return -1;
     }
     function select(i, opts) {
       opts = opts || {};
       i = (i + tabs.length) % tabs.length;
-      tabs.forEach(function (t, j) {
-        var on = j === i;
+      tabs.forEach(function (t, idx) {
+        var on = idx === i;
         t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        if (panels[j]) { panels[j].hidden = !on; }
+        t.setAttribute("tabindex", on ? "0" : "-1");
+        if (panels[idx]) panels[idx].hidden = !on;
       });
       if (opts.focus) tabs[i].focus();
-      if (opts.hash && window.history && history.replaceState) {
-        history.replaceState(null, "", "#" + panels[i].getAttribute("data-key"));
+      if (opts.hash && panels[i]) {
+        var key = panels[i].getAttribute("data-key");
+        if (key && history.replaceState) history.replaceState(null, "", "#" + key);
       }
-      if (next) next.textContent = i === tabs.length - 1 ? "Back to Chapter 1" : "Next chapter →";
-      document.documentElement.setAttribute("data-tour-active", panels[i].getAttribute("data-key"));
     }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(i, { hash: true }); });
+    tabs.forEach(function (t, idx) {
+      t.addEventListener("click", function () { select(idx, { hash: true }); });
       t.addEventListener("keydown", function (e) {
-        var k = e.key, j = null;
-        if (k === "ArrowRight") j = i + 1;
-        else if (k === "ArrowLeft") j = i - 1;
-        else if (k === "Home") j = 0;
-        else if (k === "End") j = tabs.length - 1;
-        if (j !== null) { e.preventDefault(); select(j, { focus: true, hash: true }); }
+        if (e.key === "ArrowRight") { e.preventDefault(); select(idx + 1, { focus: true, hash: true }); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); select(idx - 1, { focus: true, hash: true }); }
+        else if (e.key === "Home") { e.preventDefault(); select(0, { focus: true, hash: true }); }
+        else if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, { focus: true, hash: true }); }
       });
     });
-    function fromHash(scroll) {
-      var key = (location.hash || "").replace(/^#/, "");
-      var i = indexOfKey(key);
-      select(i < 0 ? 0 : i, {});
-      if (scroll && i >= 0) { var el = document.getElementById("tour"); if (el) el.scrollIntoView(); }
-    }
     if (prev) prev.addEventListener("click", function () {
       var cur = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
       select(cur - 1, { hash: true });
@@ -73,8 +65,8 @@
       var cur = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
       select(cur + 1, { hash: true });
     });
-    window.addEventListener("hashchange", function () { fromHash(false); });
-    fromHash(true);
+    var initial = indexOfKey((location.hash || "").replace(/^#/, ""));
+    select(initial >= 0 ? initial : 0, { hash: false });
   }
 
   /* Brand hex copy buttons */
@@ -84,23 +76,49 @@
       var status = document.getElementById("copy-status");
       function done(ok) {
         btn.textContent = ok ? "Copied" : val;
-        if (status) status.textContent = ok ? "Copied " + val + " to clipboard." : "Copy not available; hex is " + val + ".";
+        if (status) status.textContent = ok ? "Copied " + val + " to clipboard." : "Color code: " + val + ".";
         setTimeout(function () { btn.textContent = "Copy"; }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(function () { done(true); }, function () { done(false); });
       } else {
-        var ta = document.createElement("textarea");
-        ta.value = val; document.body.appendChild(ta); ta.select();
-        var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        document.body.removeChild(ta); done(ok);
+        done(false);
       }
     });
   });
 
-  /* Draft waitlist: submissions disabled, never posts anywhere */
+  /* Demo & Waitlist inquiry form -> opens pre-filled email to info@rampartvigilancepublishing.com */
   var wl = document.getElementById("waitlist-form");
   if (wl) {
-    wl.addEventListener("submit", function (e) { e.preventDefault(); });
+    wl.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var store = (wl.querySelector('[name="store"]') || {}).value || "";
+      var contact = (wl.querySelector('[name="contact"]') || {}).value || "";
+      var email = (wl.querySelector('[name="email"]') || {}).value || "";
+      var city = (wl.querySelector('[name="city"]') || {}).value || "";
+      var mix = (wl.querySelector('[name="mix"]') || {}).value || "";
+      var notes = (wl.querySelector('[name="notes"]') || {}).value || "";
+      var subject = "CypressBound Demo & Trial Inquiry — " + (store || "Independent Bookstore");
+      var body = [
+        "Hello CypressBound Team,",
+        "",
+        "I would like to schedule a walkthrough or start a 14-day trial for our bookstore:",
+        "",
+        "Bookstore Name: " + store,
+        "Contact Name: " + contact,
+        "Email: " + email,
+        "City & State: " + city,
+        "Store Mix: " + mix,
+        "Notes: " + notes,
+        ""
+      ].join("\n");
+      var mailto = "mailto:info@rampartvigilancepublishing.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var status = document.getElementById("waitlist-status");
+      if (status) {
+        status.innerHTML = 'Your email draft is ready. If your email app did not open automatically, <a href="' + mailto + '">click here to send to info@rampartvigilancepublishing.com</a> or open the live platform at <a href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">cypressbound.apps.grok.bot</a>.';
+        status.classList.add("is-visible");
+      }
+      window.location.href = mailto;
+    });
   }
 })();

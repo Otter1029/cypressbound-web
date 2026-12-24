@@ -5,7 +5,7 @@
    Crisp White #FFFFFF · Ink #1C2420
    Typography: Newsreader (wordmark, headlines, key numerals) · Inter (UI/body)
    Fonts are bundled locally in assets/fonts (zero external network requests).
-   DRAFT-ONLY · $0 local build · © 2026 Rampart Vigilance Publishing LLC
+   Production · © 2026 Rampart Vigilance Publishing LLC
    ========================================================================== */
 
 @font-face {
@@ -26,6 +26,7 @@
 :root {
   --cb-green: #173B2D;
   --cb-green-hover: #102B20;
+  --cb-forest: #1F4E3C;
   --cb-gold: #C59B27;
   --cb-gold-tint: #FBF6E6;
   --cb-gold-line: #D9B85C;
@@ -463,7 +464,7 @@ details.faq .answer p:last-child { margin-bottom: 0; }
 }
 
 /* ==========================================================================
-   Marketing site layer (Home, Tour, Square Sync, Pricing, Security,
+   Marketing site layer (Home, Tour, Checkout & Payments, Pricing, Security,
    Case Study, Press) — appended for the 8-page cypressbound.com draft.
    Uses only the locked palette tokens above. Texas Hill Country / cypress /
    Guadalupe River editorial motifs are subtle inline SVG hairlines.
@@ -702,3 +703,17 @@ figcaption.caption { margin-top: 12px; font-size: 0.84rem; color: var(--cb-muted
 .waitlist label { color: var(--cb-green); }
 .waitlist button:disabled, .waitlist button[disabled] { background: #E4CE8A; color: var(--cb-green); border: 1.5px solid var(--cb-gold); cursor: not-allowed; opacity: 1; box-shadow: none; }
 .waitlist-helper { grid-column: 1 / -1; margin: 0; font-size: 0.84rem; color: var(--cb-ink-soft); }
+
+
+/* ---------- M11+ Payment-Agnostic & Accounting Preview Cards ---------- */
+.ui-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-top: 24px; }
+.ui-panel { background: var(--cb-white); border: 1px solid var(--cb-border); border-radius: var(--cb-radius); padding: 22px; box-shadow: var(--cb-shadow); }
+.ui-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--cb-border); }
+.ui-panel-title { font-family: var(--cb-serif); font-size: 1.15rem; font-weight: 600; color: var(--cb-green); margin: 0; }
+.ui-badge { display: inline-block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--cb-gold-tint); color: var(--cb-green); border: 1px solid var(--cb-gold-line); }
+.ui-row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--cb-border); font-size: 0.94rem; }
+.ui-row:last-child { border-bottom: 0; }
+.ui-row strong { color: var(--cb-green); }
+.ui-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--cb-green); font-weight: 700; color: var(--cb-green); }
+.form-status { margin-top: 14px; padding: 14px 16px; border-radius: var(--cb-radius-sm); background: var(--cb-green-tint); border: 1px solid var(--cb-forest); color: var(--cb-green); font-size: 0.95rem; display: none; }
+.form-status.is-visible { display: block; }

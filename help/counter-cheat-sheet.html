@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CypressBound 5-Minute Counter Cheat Sheet</title>
-<meta name="description" content="Printable one-page CypressBound counter cheat sheet for bookstore staff: floor scanning, offline queue, trade-ins, Square sync, and credit buckets.">
+<title>CypressBound Counter Cheat Sheet · Printable Staff Quick Reference</title>
+<meta name="description" content="One-page printable counter cheat sheet for bookstore staff: floor scanning, offline queue, used-book trade-ins, split-tender checkout, and gift cards.">
 <link rel="canonical" href="https://cypressbound.com/help/counter-cheat-sheet.html">
-<meta property="og:title" content="CypressBound 5-Minute Counter Cheat Sheet">
-<meta property="og:description" content="Printable one-page CypressBound counter cheat sheet for bookstore staff: floor scanning, offline queue, trade-ins, Square sync, and credit buckets.">
+<meta property="og:title" content="CypressBound Counter Cheat Sheet · Printable Staff Quick Reference">
+<meta property="og:description" content="One-page printable counter cheat sheet for bookstore staff: floor scanning, offline queue, used-book trade-ins, split-tender checkout, and gift cards.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cypressbound.com/help/counter-cheat-sheet.html">
 <meta property="og:site_name" content="CypressBound">
@@ -16,224 +16,137 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CypressBound: bookstore software in Cypress Green and Hill Country Gold, built in the Texas Hill Country">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CypressBound 5-Minute Counter Cheat Sheet">
-<meta name="twitter:description" content="Printable one-page CypressBound counter cheat sheet for bookstore staff: floor scanning, offline queue, trade-ins, Square sync, and credit buckets.">
+<meta name="twitter:title" content="CypressBound Counter Cheat Sheet · Printable Staff Quick Reference">
+<meta name="twitter:description" content="One-page printable counter cheat sheet for bookstore staff: floor scanning, offline queue, used-book trade-ins, split-tender checkout, and gift cards.">
 <meta name="twitter:image" content="https://cypressbound.com/assets/screenshots/og-cypressbound.png">
+<meta name="theme-color" content="#173B2D">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="stylesheet" href="../assets/styles.css">
-<style>
-  /* Page-specific print layout: exactly one US Letter sheet */
-  @page { size: letter; margin: 0.45in; }
 
-  .sheet-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 0; }
-  .sheet-toolbar p { margin: 0; font-size: 0.9rem; color: var(--cb-ink-soft); }
-  .sheet {
-    width: min(100% - 32px, 7.6in);
-    margin: 0 auto 40px;
-    background: #fff;
-    border: 1px solid var(--cb-border);
-    box-shadow: var(--cb-shadow);
-    padding: 0.3in;
-    color: var(--cb-ink);
-    font-size: 8.4pt;
-    line-height: 1.27;
-  }
-  .sheet .draft { border: 1.5px solid var(--cb-gold); color: var(--cb-green); text-align: center; font-weight: 700;
-    font-size: 7.6pt; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 3px; margin-bottom: 5px; text-transform: uppercase; }
-  .sheet header { background: var(--cb-green); color: #fff; border-bottom: 4px solid var(--cb-gold);
-    padding: 6px 14px 5px; border-radius: 5px 5px 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-  .sheet header h1 { margin: 0; font-family: var(--cb-serif); font-weight: 500; font-size: 18pt; line-height: 1.05; color: #fff; }
-  .sheet header .sub { color: #F1E3B8; font-size: 10pt; font-weight: 600; margin-top: 2px; }
-  .sheet header .store { text-align: right; font-size: 8.2pt; line-height: 1.35; }
-  .sheet header .store b { color: #F1E3B8; }
-  .sheet .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
-  .sheet .panel { background: #fff; border: 1px solid var(--cb-border); border-left: 4px solid var(--cb-green);
-    border-radius: 4px; padding: 4px 8px; break-inside: avoid; }
-  .sheet .panel.gold { border-left-color: var(--cb-gold); }
-  .sheet h2 { margin: 0 0 3px; font-family: var(--cb-sans); font-weight: 700; font-size: 10pt; color: var(--cb-green); display: flex; align-items: center; gap: 6px; }
-  .sheet h2 .n { background: var(--cb-green); color: #fff; border-radius: 50%; width: 16px; height: 16px;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 8.2pt; flex: none; }
-  .sheet .panel.gold h2 .n { background: var(--cb-gold); color: var(--cb-ink); }
-  .sheet ul { margin: 0; padding-left: 13px; }
-  .sheet li { margin: 0 0 1px; }
-  .sheet code { font-family: inherit; font-weight: 700; font-size: inherit; color: var(--cb-green); background: none; border: 0; padding: 0; white-space: normal; }
-  .sheet table { width: 100%; border-collapse: collapse; font-size: 8pt; }
-  .sheet td { vertical-align: top; padding: 1.5px 4px 1.5px 0; border-bottom: 1px solid var(--cb-border); color: var(--cb-ink); font-weight: 400; background: none !important; }
-  .sheet td:first-child { font-weight: 700; color: var(--cb-green); width: 32%; padding-right: 6px; }
-  .sheet tr:last-child td { border-bottom: none; }
-  .sheet .buckets { display: flex; gap: 4px; margin: 2px 0 3px; }
-  .sheet .buckets span { flex: 1; text-align: center; border: 1px solid var(--cb-gold); background: var(--cb-gold-tint);
-    border-radius: 3px; font-weight: 700; font-size: 8pt; padding: 1px 2px; color: var(--cb-green); }
-  .sheet .rule { margin-top: 6px; background: var(--cb-green); color: #fff; border: 2px solid var(--cb-gold);
-    border-radius: 4px; padding: 4px 10px; font-size: 9pt; text-align: center; }
-  .sheet .rule b { color: #F1E3B8; }
-  .sheet footer { margin-top: 5px; display: flex; justify-content: space-between; gap: 10px; font-size: 7.2pt; color: var(--cb-ink-soft);
-    border-top: 2px solid var(--cb-gold); padding-top: 3px; }
-
-  @media screen and (max-width: 640px) {
-    .sheet { padding: 14px; font-size: 10pt; }
-    .sheet .grid { grid-template-columns: 1fr; }
-    .sheet header { flex-direction: column; align-items: flex-start; }
-    .sheet header .store { text-align: left; }
-    .sheet footer { flex-direction: column; }
-  }
-
-  @media print {
-    html, body { background: #fff !important; }
-    .no-print, .sheet-toolbar, .site-nav, .draft-banner, .site-footer { display: none !important; }
-    .sheet { width: auto; margin: 0; padding: 0; border: 0; box-shadow: none;
-      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .sheet .grid { grid-template-columns: 1fr 1fr; }
-    .sheet header { flex-direction: row; align-items: flex-end; }
-    .sheet header .store { text-align: right; }
-    .sheet footer { flex-direction: row; }
-  }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "@id": "https://cypressbound.com/help/counter-cheat-sheet.html#breadcrumb",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://cypressbound.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Help Center",
-      "item": "https://cypressbound.com/help/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "5-Minute Counter Cheat Sheet",
-      "item": "https://cypressbound.com/help/counter-cheat-sheet.html"
-    }
-  ]
-}
-</script>
 </head>
 <body>
-<nav class="site-nav no-print" aria-label="Help Center">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
   <div class="container">
-    <a class="wordmark" href="index.html">CypressBound</a>
-    <ul class="nav-links" style="display:flex">
-      <li><a href="index.html">← Back to Help Center</a></li>
-    </ul>
+    <a class="wordmark" href="../index.html" aria-label="CypressBound home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c-4.2 4.6-6.4 8.2-6.4 12.1 0 3.6 2.4 6.4 5.4 7.2V29h2v-6.7c3-.8 5.4-3.6 5.4-7.2C22.4 11.2 20.2 7.6 16 3z" fill="#C59B27"/><path d="M16 8.5v13" stroke="#173B2D" stroke-width="1.4" stroke-linecap="round"/></svg>
+      CypressBound
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="site-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../tour/index.html">Product Tour</a></li>
+        <li><a href="../payments/index.html">Checkout &amp; Payments</a></li>
+        <li><a href="../pricing/index.html">Pricing</a></li>
+        <li><a href="../security/index.html">Security</a></li>
+        <li><a href="../help/index.html" aria-current="page">Help Center</a></li>
+        <li><a href="../case-studies/the-printed-page/index.html">Flagship Store</a></li>
+        <li><a href="../press/index.html">Press</a></li>
+        <li><a class="nav-cta" href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">Start 14-Day Trial</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>
+<main id="main">
 
-<div class="container sheet-toolbar no-print">
-  <p>1-page printable counter cheat sheet · US Letter (8.5 × 11 in) · Print at 100% scale, laminate, and keep by the register.</p>
-  <div class="btn-row" style="margin:0">
-    <a class="btn btn-outline btn-sm" href="index.html">Back to Help Center</a>
-    <button class="btn btn-gold btn-sm" type="button" onclick="window.print()">Print 1-Page Cheat Sheet</button>
-  </div>
-</div>
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      <div class="card" style="padding:32px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--cb-green);padding-bottom:14px;margin-bottom:20px">
+          <div>
+            <span class="eyebrow">Printable Staff Quick Reference</span>
+            <h1 style="margin:4px 0 0;font-size:1.85rem">CypressBound Counter Cheat Sheet</h1>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="window.print()">Print This Page</button>
+        </div>
 
-<main class="sheet" aria-label="CypressBound Staff 5-Minute Counter Cheat Sheet">
-  <header>
-    <div>
-      <h1>CypressBound</h1>
-      <div class="sub">Staff 5-Minute Counter Cheat Sheet</div>
+        <div class="ui-card-grid" style="margin-top:0">
+          <div class="ui-panel">
+            <h3>Start of Shift</h3>
+            <ul style="padding-left:18px;margin:0">
+              <li>Confirm your store name in the top bar.</li>
+              <li>Check that your barcode scanner beeps into the search box.</li>
+              <li>Confirm Online status (offline scans still save safely).</li>
+            </ul>
+          </div>
+          <div class="ui-panel">
+            <h3>Shelving &amp; ISBN Scan</h3>
+            <ul style="padding-left:18px;margin:0">
+              <li>Pick the shelf bay (example: <code>TEX-01-A</code>).</li>
+              <li>Scan each book once; tap <strong>Undo</strong> within 5 seconds if double-scanned.</li>
+              <li>No barcode or pre-1970? Tap <strong>No Barcode / Vintage</strong>.</li>
+            </ul>
+          </div>
+          <div class="ui-panel">
+            <h3>Used-Book Trade-Ins</h3>
+            <ul style="padding-left:18px;margin:0">
+              <li>Open <strong>Trade-in desk</strong> and scan the stack.</li>
+              <li>Pick condition: <strong>Like New</strong>, <strong>Very Good</strong>, or <strong>Good</strong>.</li>
+              <li>Issue <strong>Store Credit</strong> by default and hand over the receipt.</li>
+            </ul>
+          </div>
+          <div class="ui-panel">
+            <h3>Checkout &amp; Gift Cards</h3>
+            <ul style="padding-left:18px;margin:0">
+              <li>Apply any gift card or store credit first.</li>
+              <li>Take remaining balance on cash or your card terminal and enter the approval code.</li>
+              <li>Totals must balance to <strong>$0.00</strong> before completing the sale.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin-top:20px;margin-bottom:0;font-size:0.92rem;color:var(--cb-muted)"><strong>Safety Reminder:</strong> Never share store passwords, payment terminal credentials, or private customer personal details in support emails. Support: <a href="mailto:info@rampartvigilancepublishing.com">info@rampartvigilancepublishing.com</a></p>
+      </div>
     </div>
-    <div class="store">
-      <b>The Printed Page</b> · Flagship Store<br>
-      610 Highway 39, Unit B, Ingram, TX 78025<br>
-      (830) 367-7853 · info@theprintedpage-ingram.com
-    </div>
-  </header>
+  </section>
 
-  <div class="grid">
-    <div class="panel">
-      <h2><span class="n">1</span>Daily Open / Shift Start (60 sec)</h2>
-      <ul>
-        <li>Open CypressBound in a <b>normal</b> browser tab. Never use private/incognito.</li>
-        <li>Wipe the phone camera lens, or pull the scanner trigger once to wake it.</li>
-        <li>Tap the <code>Bay</code> pill (example: <code>TEX-01-A</code>) before scanning so each book gets the right shelf.</li>
-        <li>Tap <code>Hide checklist</code> if setup cards cover the scan box. Click inside the <b>"Scan the floor"</b> bay box so scans don't land in "Look up a title."</li>
-        <li>Check <code>Inbox</code> for <b>Escalated</b> or <b>Hold Request</b> badges.</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h2><span class="n">2</span>Fast Floor Scanning &amp; Offline Queue</h2>
-      <ul>
-        <li><b>Barcoded books:</b> scan the back <code>978</code>/<code>979</code> barcode; cover the tiny 5-digit price code. Mass-market paperbacks: check the <b>inside front cover</b>.</li>
-        <li><b>Camera:</b> hold 5–8 in away and tilt glossy covers about 15°. <code>Camera Scan</code> is beside the scan bar.</li>
-        <li><b>No barcode / pre-1970 / torn jacket:</b> use the fallback tote. At the counter tap <code>No Barcode / Vintage</code>, type Title + Author, tap the sticker price, then <code>Save &amp; Next Book</code>. Never peel stickers.</li>
-        <li><b>Spotty Wi-Fi:</b> keep scanning. At the counter tap <code>Offline · N queued</code> → <code>Sync Now</code> → wait for <code>Online · Synced</code>. Never clear browser data while scans are queued.</li>
-        <li><b>End of bay:</b> every 25–50 books, match the stack to <b>Bay Count</b>. Tap <code>Next Tier →</code> to move on.</li>
-      </ul>
-    </div>
-
-    <div class="panel gold">
-      <h2><span class="n">3</span>Trade-In Credits at the Counter</h2>
-      <ul>
-        <li>Open <code>Trade-in desk</code>, scan the stack, tap <code>Add to batch</code>, then tap condition: <b>Like New</b>, <b>Very Good</b>, <b>Good</b>, <b>Acceptable</b> (or <b>Reject / donate</b>).</li>
-        <li><b>Store credit is the default</b> (25%–30% of shelf price). Cash (10%–15%) is an <b>owner-approved exception</b> only.</li>
-        <li>Trade-in credit pays <b>up to 50% of a used-book purchase</b>. Not for new books, coffee, or convenience.</li>
-        <li><b>"Already 2 on hand (cap 2)":</b> duplicate cap reached. Accept only at the $1 tier if the shelf has room.</li>
-        <li><b>"List price not found — assumed $15.00":</b> check the cover price and fix it before accepting.</li>
-        <li>Enter <b>Seller name</b>, choose payout, tap <code>Accept batch</code>, then <code>Print receipt</code>.</li>
-      </ul>
-    </div>
-
-    <div class="panel gold">
-      <h2><span class="n">4</span>Customer Lookup &amp; Holds</h2>
-      <ul>
-        <li>Tap <code>Customer (⌘K)</code>. Search by the last 4 phone digits, email, or name. No match? <code>Quick add customer</code>.</li>
-        <li>Credit sits in <b>3 separate buckets</b>. Pick the right one, then <code>Redeem credit</code> or <code>Issue credit</code>. Amounts over that bucket's balance are blocked.</li>
-      </ul>
-      <div class="buckets"><span>Trade-in credit</span><span>Loyalty reward</span><span>Coffee perk</span></div>
-      <ul>
-        <li><code>Inbox</code>: read the summary, then <code>Confirm hold</code> or <code>Create special order</code>. Replies are saved for approval; nothing is emailed or texted automatically.</li>
-        <li>A customer <b>Request Hold</b> is not confirmed until staff reply. Hold length (7 days vs. 48 hours) is pending owner confirmation.</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h2><span class="n">5</span>Quick Troubleshooting</h2>
-      <table>
-        <tr><td>Scanner types nothing</td><td>Wake it (trigger pull), re-pair Bluetooth, or use the wired USB scanner. Make sure the scan box has focus.</td></tr>
-        <tr><td>Scanner adds extra digits</td><td>Cover or disable the 5-digit price add-on.</td></tr>
-        <tr><td>Camera won't open</td><td>Allow camera permission, close other camera apps, reload the normal tab.</td></tr>
-        <tr><td>Queue won't reach 0</td><td>Move to counter Wi-Fi, tap <code>Sync Now</code>. Don't clear browser data. If still stuck, note the count and bay and escalate.</td></tr>
-        <tr><td>Square count differs</td><td>Count the shelf. Check the <b>Reconciliation queue</b> on <code>Sell &amp; sync</code>; a manager resolves it. Nothing is overwritten automatically.</td></tr>
-        <tr><td>Square export is empty</td><td>Clear sample data, then export again.</td></tr>
-        <tr><td>Printer / network</td><td>Check printer power, paper, and that it is on the same Wi-Fi. Use <code>Print receipt</code> / <code>Print 1-Page Sheet</code> again after reconnecting.</td></tr>
-        <tr><td>Chat not answering</td><td>Known phrasing gaps. Answer from <code>Inbox</code> or by phone.</td></tr>
-      </table>
-    </div>
-
-    <div class="panel">
-      <h2><span class="n">6</span>Who to Contact / Escalate</h2>
-      <ul>
-        <li><b>Store questions (The Printed Page):</b> info@theprintedpage-ingram.com · (830) 367-7853 · 610 Highway 39, Unit B, Ingram, TX 78025.</li>
-        <li><b>Cash exceptions, price disputes, refunds:</b> ask the owner (Aaron).</li>
-        <li><b>Scanner, offline queue, Square sync, exports:</b> tell support; these go to the hardware / Square Sync team.</li>
-        <li><b>App errors, login problems, anything showing another store's data:</b> stop and escalate right away.</li>
-        <li><b>Never</b> share passwords, Square tokens, sign-in links, or customer personal details in a support message.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="rule"><b>Square Safety Rule:</b> Always <b>Preview</b> before syncing to Square.<br>Nothing writes to Square until an owner or manager approves a dry-run. Clerks cannot approve.</div>
-
-  <footer>
-    <span>© 2026 Rampart Vigilance Publishing LLC (TX SOS File #805847716). All rights reserved.</span>
-    <span>Print on US Letter, laminate, keep by the register</span>
-  </footer>
 </main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="../index.html" aria-label="CypressBound home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c-4.2 4.6-6.4 8.2-6.4 12.1 0 3.6 2.4 6.4 5.4 7.2V29h2v-6.7c3-.8 5.4-3.6 5.4-7.2C22.4 11.2 20.2 7.6 16 3z" fill="#C59B27"/><path d="M16 8.5v13" stroke="#173B2D" stroke-width="1.4" stroke-linecap="round"/></svg>
+          CypressBound
+        </a>
+        <p style="margin-top:12px;max-width:34ch;color:#D8E2DC">Modern bookstore software built in the Texas Hill Country for independent new and used bookshops.</p>
+        <p style="color:#D8E2DC;font-size:0.9rem">Flagship Store: <strong>The Printed Page</strong><br>610 Highway 39, Unit B, Ingram, TX 78025</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../tour/index.html">Product Tour</a></li>
+          <li><a href="../payments/index.html">Checkout &amp; Payments</a></li>
+          <li><a href="../pricing/index.html">Pricing &amp; 14-Day Trial</a></li>
+          <li><a href="../security/index.html">Security &amp; Data Ownership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="../case-studies/the-printed-page/index.html">The Printed Page Flagship</a></li>
+          <li><a href="../help/index.html">Help Center</a></li>
+          <li><a href="../help/counter-cheat-sheet.html">Counter Cheat Sheet</a></li>
+          <li><a href="../press/index.html">Press &amp; Brand Kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">Open Live Platform</a></li>
+          <li><a href="../pricing/index.html#waitlist">Request a Demo</a></li>
+          <li><a href="mailto:info@rampartvigilancepublishing.com">info@rampartvigilancepublishing.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rampart Vigilance Publishing LLC (TX SOS File #805847716). All rights reserved.</span>
+      <span>Built in Ingram, Texas · Independent Bookstore Platform</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
 
-<script>
-  if (/[?&]print=1/.test(location.search)) {
-    window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 300); });
-  }
-</script>
 </body>
 </html>
