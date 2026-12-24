@@ -1,0 +1,49 @@
+# CypressBound
+
+> CypressBound is multi-tenant bookstore software for independent bookstores, built by Rampart Vigilance Publishing LLC (Texas SOS File #805847716) and floor-tested at its flagship Tenant #1, The Printed Page, 610 Highway 39, Unit B, Ingram, TX 78025. It brings 1-beep ISBN scanning, used-book buyback pricing, sandbox-first Square sync, 3-bucket customer loyalty, community fundraisers, and a privacy-first storefront assistant into one calm green-and-gold workspace.
+
+Status: pre-launch draft. Tenant #1 begins its live floor sprint on Wednesday, December 30, 2026. No post-launch performance metrics have been published.
+
+## Mission
+
+Give independent new and used bookstores calm, modern software that moves at counter speed and trains a new hire quickly, while keeping Square as the register and keeping each store's data its own.
+
+## Five core workflows
+
+1. **Floor Scan** — Pick a shelf bay (for example TEX-01-A) and scan ISBNs with a phone/tablet camera or USB/Bluetooth scanner. ISBN-10 converts to ISBN-13 automatically. Scans queue offline when Wi-Fi drops and sync when it returns. Books without a barcode or printed before 1970 use the No Barcode / Vintage fallback.
+2. **Buyback & Market Pricing Desk** — Scan a stack of used books, check market-price comps, grade each copy (Like New, Very Good, Good), and pay store credit by default; cash is an owner-approved exception. Batches end with a printable store-credit receipt.
+3. **Square Sync (Sandbox-First Safety)** — Square bulk import CSV, square_location_id and tax-rate mapping, and a 4-step SANDBOX dry-run wizard that sorts rows into Create / Update / Skip / Samples excluded. Nothing writes to live Square until a person approves. One-channel online listing exports for Amazon, eBay, and AbeBooks include only eligible items above an $8 net floor.
+4. **Customer Portal & ⌘K 3-Bucket Loyalty** — Press ⌘K to look up a shopper. Trade-in credit, Loyalty reward, and Coffee / campaign perks stay in separate buckets, with guards that block redeeming more than the selected bucket holds. The shopper-facing self-service customer portal is in preview (coming soon) and is not yet released to customers.
+5. **Community Fundraiser Hub & $0 Storefront Assistant** — Campaign progress thermometer, milestones, capped reward tiers, and Founding Supporter badges, plus a one-line script storefront widget that answers shopper questions 24/7.
+
+## Flagship proof: Tenant #1, The Printed Page
+
+- Store: The Printed Page, 610 Highway 39, Unit B, Ingram, TX 78025 (veteran-owned independent used and new bookstore).
+- Live floor sprint starts Wednesday, December 30, 2026; the 30-day proof window runs through Thursday, January 28, 2027.
+- The 8-metric 30-Day Flagship Proof Scorecard is pending live measurement. No metrics or customer quotes are published yet.
+- The Coffee & Convenience Bar is an upcoming expansion in pre-launch planning and is not open.
+
+## Security & privacy boundary
+
+- Every store's records are scoped by store_id with row-level security; stores cannot read each other's data.
+- No vendor lock-in: one-click CSV/TSV exports; stores own their catalog and customer ledger.
+- Human-in-the-loop: Sandbox-first Square dry-runs, draft-only inbox replies (nothing emailed or texted automatically), per-bucket credit guards.
+- The storefront assistant reads only public shelf inventory, store hours, and public fundraiser totals — never purchase cost, margin, vendor terms, or private customer data.
+
+## Ownership
+
+© 2026 Rampart Vigilance Publishing LLC (TX SOS File #805847716). All rights reserved. CypressBound is proprietary bookstore software.
+Media and early-access contact: info@theprintedpage-ingram.com
+
+## Canonical pages
+
+- [Home](https://cypressbound.com/): keynote overview, 5-chapter product story, Tenant #1 proof band
+- [Interactive Product Tour](https://cypressbound.com/tour/): tabbed 5-chapter walkthrough with annotated screens
+- [Square & Marketplace Sync](https://cypressbound.com/square-sync/): CSV export/import, location and tax mapping, Sandbox dry-run, $8 net floor
+- [Pricing & Founding Stores](https://cypressbound.com/pricing/): pre-launch draft pricing; Founding Stores waitlist ($0 commitment)
+- [Security & Trust Center](https://cypressbound.com/security/): tenant isolation, exports, human approval, assistant privacy boundary, ownership
+- [Help Center](https://cypressbound.com/help/): start-of-shift checklist, scanner setup, offline scanning, trade-ins, Square runbook, FAQs
+- [5-Minute Counter Cheat Sheet](https://cypressbound.com/help/counter-cheat-sheet.html): printable 1-page staff reference
+- [Case Study #1: The Printed Page](https://cypressbound.com/case-studies/the-printed-page/): flagship store profile and pending 30-day scorecard
+- [Press, Brand Kit & Release Notes](https://cypressbound.com/press/): fact sheet, brand colors, screenshots, media contact, changelog
+- [Sitemap](https://cypressbound.com/sitemap.xml)
