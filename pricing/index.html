@@ -91,6 +91,17 @@
   ]
 }
 </script>
+  <style>
+    #waitlist .card, #waitlist-form, #waitlist-form div { min-width: 0; max-width: 100%; }
+    #waitlist-form { grid-template-columns: minmax(0, 1fr); }
+    #waitlist-form input, #waitlist-form select, #waitlist-form textarea { box-sizing: border-box; width: 100%; max-width: 100%; }
+    #waitlist p, #waitlist a, #waitlist-status { overflow-wrap: anywhere; }
+    #waitlist .btn-row .btn { max-width: 100%; white-space: normal; text-align: center; }
+    @media (max-width: 380px) {
+      #waitlist .card { padding: 20px 16px !important; }
+      #waitlist .btn-row { flex-direction: column; align-items: stretch; }
+    }
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -111,7 +122,7 @@
         <li><a href="../help/index.html">Help Center</a></li>
         <li><a href="../case-studies/the-printed-page/index.html">Flagship Store</a></li>
         <li><a href="../press/index.html">Press</a></li>
-        <li><a class="nav-cta" href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">Start 14-Day Trial</a></li>
+        <li><a class="nav-cta" href="/pricing/#waitlist">Start 14-Day Trial</a></li>
       </ul>
     </nav>
   </div>
@@ -124,7 +135,7 @@
       <h1>Try CypressBound free for 14 days.</h1>
       <p class="lead" style="max-width:64ch">After your trial, Founder pricing is $49/month or $499/year. Set up your bookstore workspace in five minutes, keep your existing card reader, and test floor scanning, buyback rules, split-tender checkout, and accounting exports with zero obligation.</p>
       <div class="btn-row">
-        <a class="btn btn-gold" href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">Start Your 14-Day Free Trial</a>
+        <a class="btn btn-gold" href="/pricing/#waitlist">Start Your 14-Day Free Trial</a>
         <a class="btn btn-light" href="#waitlist">Request a Guided Demo</a>
       </div>
     </div>
@@ -138,7 +149,7 @@
           <h2 class="heading-style-h3" style="margin-top:12px">14-Day Free Trial</h2>
           <p><strong>$0 for 14 days</strong> · Self-serve setup</p>
           <p>Open your store workspace right now, load sample or real inventory, set your local sales tax and trade-in rules, and run live counter workflows before paying a dime.</p>
-          <p><a class="btn btn-gold" href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">Open Live Platform</a></p>
+          <p><a class="btn btn-gold" href="/pricing/#waitlist">Open Live Platform</a></p>
         </div>
         <div class="card" style="border-color:var(--cb-gold-line);background:var(--cb-gold-tint)">
           <span class="ui-badge">Founder Pricing</span>
@@ -169,7 +180,7 @@
             <label for="wl-store" style="display:block;font-weight:600;margin-bottom:4px">Bookstore Name</label>
             <input id="wl-store" name="store" type="text" required placeholder="e.g., Riverbend Books" style="width:100%;padding:11px 13px;border:1px solid var(--cb-border-strong);border-radius:8px;font:inherit">
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px">
             <div>
               <label for="wl-contact" style="display:block;font-weight:600;margin-bottom:4px">Your Name</label>
               <input id="wl-contact" name="contact" type="text" required placeholder="Owner or Manager Name" style="width:100%;padding:11px 13px;border:1px solid var(--cb-border-strong);border-radius:8px;font:inherit">
@@ -179,7 +190,7 @@
               <input id="wl-email" name="email" type="email" required placeholder="you@yourbookstore.com" style="width:100%;padding:11px 13px;border:1px solid var(--cb-border-strong);border-radius:8px;font:inherit">
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px">
             <div>
               <label for="wl-city" style="display:block;font-weight:600;margin-bottom:4px">City &amp; State</label>
               <input id="wl-city" name="city" type="text" placeholder="e.g., Fredericksburg, TX" style="width:100%;padding:11px 13px;border:1px solid var(--cb-border-strong);border-radius:8px;font:inherit">
@@ -241,7 +252,7 @@
       <div>
         <h2 class="heading-style-h4">Get Started</h2>
         <ul>
-          <li><a href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">Open Live Platform</a></li>
+          <li><a href="/pricing/#waitlist">Open Live Platform</a></li>
           <li><a href="../pricing/index.html#waitlist">Request a Demo</a></li>
           <li><a href="mailto:info@rampartvigilancepublishing.com">info@rampartvigilancepublishing.com</a></li>
           <li><a href="tel:+12104525413">(210) 452-5413</a></li>
