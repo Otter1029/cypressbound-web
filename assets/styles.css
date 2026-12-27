@@ -582,6 +582,8 @@ figcaption.caption { margin-top: 12px; font-size: 0.84rem; color: var(--cb-muted
 .tour-tab .n { font-family: var(--cb-serif); color: var(--cb-gold); font-size: 1.15rem; }
 .tour-tab:hover { color: var(--cb-green); background: rgba(23,59,45,0.04); }
 .tour-tab[aria-selected="true"] { color: var(--cb-green); border-bottom-color: var(--cb-gold); }
+.tour-tabs ~ [role="tabpanel"] .ui-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
+.tour-tabs .chip.active[aria-selected="true"] { background: var(--cb-green); border-color: var(--cb-green); color: #fff; }
 .tour-panel { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr); gap: 44px; align-items: start; }
 .tour-panel[hidden] { display: none; }
 .tour-panel:focus { outline: none; }

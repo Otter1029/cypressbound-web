@@ -40,6 +40,7 @@
         var on = idx === i;
         t.setAttribute("aria-selected", on ? "true" : "false");
         t.setAttribute("tabindex", on ? "0" : "-1");
+        t.classList.toggle("active", on);
         if (panels[idx]) panels[idx].hidden = !on;
       });
       if (opts.focus) tabs[i].focus();
@@ -65,8 +66,32 @@
       var cur = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
       select(cur + 1, { hash: true });
     });
-    var initial = indexOfKey((location.hash || "").replace(/^#/, ""));
-    select(initial >= 0 ? initial : 0, { hash: false });
+    function activateFromHash() {
+      var key = (location.hash || "").slice(1);
+      if (!key) return;
+      try { key = decodeURIComponent(key); } catch (e) { return; }
+      var i = indexOfKey(key);
+      if (i < 0) return;
+      select(i, { hash: false });
+
+      var nav = document.querySelector(".site-nav");
+      var offset = (nav ? nav.getBoundingClientRect().height : 0) + 16;
+      var top = tablist.getBoundingClientRect().top;
+      if (Math.abs(top - offset) <= 2) return;
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + top - offset),
+        behavior: reduced ? "auto" : "smooth"
+      });
+    }
+
+    select(0, { hash: false });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", activateFromHash, { once: true });
+    } else {
+      activateFromHash();
+    }
+    window.addEventListener("hashchange", activateFromHash);
   }
 
   /* Brand hex copy buttons */
