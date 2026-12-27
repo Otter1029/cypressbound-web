@@ -90,7 +90,7 @@
   /* Early-access waitlist form: posts to the Entity 1 intake endpoint and confirms on-page. */
   var wl = document.getElementById("waitlist-form");
   if (wl) {
-    var ENDPOINT = "https://script.google.com/macros/s/AKfycbzJDhVBKsLFa7IrHYxlxZmoR4itJIwOliiT9ninWQSFAZEYT2Ic3WWeB3zKNHbTrdZQ/exec";
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbxNCvtB_huo8GehZCzDOKTI5ZogFwMdXgVcV9nU3o3Wfp7kby8D3Ohx10YoLQNWoiwg/exec";
     var TIMEOUT_MS = 20000;
     var status = document.getElementById("waitlist-status");
     var submitBtn = wl.querySelector('button[type="submit"]');
@@ -156,12 +156,13 @@
         notes ? "Notes: " + notes : ""
       ].filter(Boolean).join("\n");
 
-      /* The live Entity 1 endpoint accepts quick_lead; CypressBound tags travel in track, source_page and notes. */
+      /* The Entity 1 Master Intake endpoint routes cypressbound_lead to the "CypressBound Leads" tab. */
       var payload = {
-        form_type: "quick_lead",
+        form_type: "cypressbound_lead",
         name: contact,
         email: email,
         business: store,
+        store_name: store,
         track: "CypressBound early access",
         notes: detail,
         source_page: "cypressbound-waitlist | " + window.location.href.split("#")[0],
@@ -190,7 +191,8 @@
           busy(false);
           if (res && res.ok) {
             wl.reset();
-            var ref = res.id ? " Reference: " + res.id + "." : "";
+            var refId = res.ref_id || res.id || res.submission_id;
+            var ref = refId ? " Reference: " + refId + "." : "";
             show("Thank you, " + contact + "! " + store + " is on the CypressBound early-access list. Your ticket number is " + ticket + "." + ref + " Please keep it for your records.", false);
           } else {
             show("We couldn't save your request" + (res && res.message ? ": " + res.message : ".") + " Please check your details and try again.", true);

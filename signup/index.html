@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookstore Sign-Up · CypressBound Early Access</title>
+<meta name="description" content="Sign up your independent bookstore for CypressBound early access. Locked Founder pricing: 14 days free, then $49/month or $499/year. No hardware lock-in.">
+<link rel="canonical" href="https://cypressbound.com/signup/">
+<meta property="og:title" content="Bookstore Sign-Up · CypressBound Early Access">
+<meta property="og:description" content="Sign up your independent bookstore for CypressBound early access. Locked Founder pricing: 14 days free, then $49/month or $499/year.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cypressbound.com/signup/">
+<meta property="og:site_name" content="CypressBound">
+<meta property="og:image" content="https://cypressbound.com/assets/screenshots/og-cypressbound.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#173B2D">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/cypressbound-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/policies.css">
+<style>
+  .signup-hero { background: var(--cb-green); color: #F6F2E8; padding: 48px 0 40px; }
+  .signup-hero h1 { color: #F6F2E8; }
+  .signup-hero .lead { color: #E3ECE6; max-width: 62ch; }
+  .signup-hero .hero-pricing { color: #F6F2E8; margin-top: 14px; }
+  .signup-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .signup-card { background: #fff; border: 1px solid var(--cb-border); border-top: 3px solid var(--cb-gold); border-radius: var(--cb-radius); padding: 30px; box-shadow: var(--cb-shadow); min-width: 0; }
+  .signup-form { display: grid; gap: 16px; position: relative; }
+  .signup-form .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+  .signup-form label, .signup-form legend { display: block; font-weight: 650; font-size: 0.9rem; color: var(--cb-green); margin-bottom: 5px; }
+  .signup-form .req { color: #9E1B24; }
+  .signup-form input[type="text"], .signup-form input[type="email"], .signup-form input[type="tel"], .signup-form select, .signup-form textarea {
+    box-sizing: border-box; width: 100%; max-width: 100%; font: inherit; padding: 11px 13px; border: 1px solid var(--cb-border-strong); border-radius: 8px; background: #FBFAF6; color: var(--cb-ink);
+  }
+  .signup-form input:focus-visible, .signup-form select:focus-visible, .signup-form textarea:focus-visible { outline: 3px solid rgba(197,155,39,0.55); outline-offset: 1px; }
+  .signup-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .plan-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; }
+  .plan-option { display: flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 12px 14px; border: 1.5px solid var(--cb-border-strong); border-radius: 10px; background: #FBFAF6; cursor: pointer; color: var(--cb-ink) !important; font-weight: 600 !important; }
+  .plan-option:has(input:checked) { border-color: var(--cb-gold); background: var(--cb-gold-tint); box-shadow: 0 0 0 1px var(--cb-gold); }
+  .plan-option input { width: 18px; height: 18px; accent-color: #173B2D; flex: none; }
+  .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .signup-next { background: var(--cb-green); color: #F6F2E8; border: 1px solid rgba(197,155,39,0.45); border-radius: var(--cb-radius); padding: 26px; min-width: 0; }
+  .signup-next h2 { color: #F6F2E8; font-size: 1.35rem; }
+  .signup-next ol { padding-left: 20px; margin: 12px 0 0; display: grid; gap: 12px; }
+  .signup-next li { color: #E3ECE6; }
+  .signup-next li strong { color: #F6F2E8; }
+  .signup-next .price-pill { display: inline-block; margin-top: 18px; padding: 8px 14px; border-radius: 999px; background: rgba(197,155,39,0.18); border: 1px solid #C59B27; color: #F6F2E8; font-weight: 700; font-size: 0.9rem; }
+  .signup-next .emblem { width: 56px; height: 56px; margin-bottom: 12px; }
+  .signup-confirm { display: none; background: var(--cb-green); color: #F6F2E8; border: 2px solid #C59B27; border-radius: var(--cb-radius); padding: 30px; }
+  .signup-confirm.is-visible { display: block; }
+  .signup-confirm h2 { color: #F6F2E8; }
+  .signup-confirm p { color: #E3ECE6; }
+  .signup-confirm .ref-label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.78rem; font-weight: 700; color: #C59B27; margin: 18px 0 6px; }
+  .signup-confirm .ref-id { display: inline-block; font-family: var(--cb-mono, ui-monospace, monospace); font-size: 1.6rem; font-weight: 800; letter-spacing: 0.06em; color: #173B2D; background: #C59B27; padding: 8px 16px; border-radius: 8px; overflow-wrap: anywhere; }
+  #signup-status.is-error { background: #FBEAEA; border-color: #9E1B24; color: #7A1219; }
+  .signup-fine { font-size: 0.86rem; color: var(--cb-muted); margin: 0; }
+  @media (max-width: 900px) { .signup-layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) {
+    .signup-card, .signup-next, .signup-confirm { padding: 20px 16px; }
+    .signup-form .btn { width: 100%; white-space: normal; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cypressbound.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Bookstore Sign-Up", "item": "https://cypressbound.com/signup/" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="container">
+    <a class="wordmark" href="../index.html" aria-label="CypressBound home">
+      <img class="brand-logo" src="../assets/img/cypressbound-wordmark-light.svg" width="803" height="160" alt="" decoding="async">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="site-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../tour/index.html">Product Tour</a></li>
+        <li><a href="../payments/index.html">Checkout &amp; Payments</a></li>
+        <li><a href="../pricing/index.html">Pricing</a></li>
+        <li><a href="../security/index.html">Security</a></li>
+        <li><a href="../help/index.html">Help Center</a></li>
+        <li><a href="../case-studies/the-printed-page/index.html">Flagship Store</a></li>
+        <li><a href="../press/index.html">Press</a></li>
+        <li><a class="nav-cta" href="/signup/" aria-current="page">Join Early Access</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+  <section class="signup-hero">
+    <div class="container">
+      <span class="eyebrow eyebrow--hc"><span>Bookstore Sign-Up · Early Access</span><span class="hc-rule"></span></span>
+      <h1>Sign up your bookstore for CypressBound.</h1>
+      <p class="lead">Tell us about your shop and our onboarding team will review your setup and follow up with a tailored plan. No account is created by this form, and there is no obligation.</p>
+      <p class="hero-pricing">Founder pricing: <strong>14 days free, then $49/month or $499/year</strong></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:36px">
+    <div class="container">
+      <div class="signup-layout">
+        <div class="signup-card">
+          <div id="signup-confirm" class="signup-confirm" role="status" aria-live="polite" tabindex="-1">
+            <h2>Thank you — your bookstore sign-up is in.</h2>
+            <p id="signup-confirm-text">We've received your details. Our onboarding team will review your bookstore setup and follow up with you.</p>
+            <p class="ref-label">Your reference number</p>
+            <p><span class="ref-id" id="signup-ref"></span></p>
+            <p style="margin-top:14px">Please keep this reference number for your records.</p>
+            <div class="btn-row" style="margin-top:16px">
+              <a class="btn btn-gold" href="../tour/index.html">Take the Product Tour</a>
+              <a class="btn btn-light" href="../index.html#compare">See the Comparison</a>
+            </div>
+          </div>
+
+          <form id="signup-form" class="signup-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="su-website-hp">Leave this field empty</label>
+              <input id="su-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div>
+              <label for="su-store">Bookstore Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="su-store" name="store_name" type="text" required autocomplete="organization" placeholder="e.g., Riverbend Books">
+            </div>
+            <div class="row-2">
+              <div>
+                <label for="su-contact">Owner / Contact Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="su-contact" name="owner_contact_name" type="text" required autocomplete="name" placeholder="Owner or Manager Name">
+              </div>
+              <div>
+                <label for="su-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="su-email" name="email" type="email" required autocomplete="email" placeholder="you@yourbookstore.com">
+              </div>
+            </div>
+            <div class="row-2">
+              <div>
+                <label for="su-phone">Phone</label>
+                <input id="su-phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0123">
+              </div>
+              <div>
+                <label for="su-city">City &amp; State</label>
+                <input id="su-city" name="city_state" type="text" autocomplete="address-level2" placeholder="e.g., Fredericksburg, TX">
+              </div>
+            </div>
+            <div>
+              <label for="su-web">Website or Social Links</label>
+              <input id="su-web" name="website_socials" type="text" placeholder="e.g., yourbookstore.com or @yourbookstore">
+            </div>
+            <div class="row-2">
+              <div>
+                <label for="su-pos">Current POS / Inventory System</label>
+                <input id="su-pos" name="current_pos_inventory" type="text" placeholder="e.g., Square, a legacy system, or spreadsheets">
+              </div>
+              <div>
+                <label for="su-titles">Approximate Title Count</label>
+                <select id="su-titles" name="approx_title_count">
+                  <option value="">Select a range</option>
+                  <option value="Under 5,000">Under 5,000</option>
+                  <option value="5,000–15,000">5,000–15,000</option>
+                  <option value="15,000–30,000">15,000–30,000</option>
+                  <option value="30,000–60,000">30,000–60,000</option>
+                  <option value="Over 60,000">Over 60,000</option>
+                </select>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Plan Interest</legend>
+              <div class="plan-options">
+                <label class="plan-option"><input type="radio" name="plan_interest" value="$49/mo" checked> $49/mo Founder monthly</label>
+                <label class="plan-option"><input type="radio" name="plan_interest" value="$499/yr"> $499/yr Founder annual</label>
+              </div>
+            </fieldset>
+            <div>
+              <label for="su-notes">Notes / Timeline / Questions</label>
+              <textarea id="su-notes" name="notes" rows="4" placeholder="Tell us about your counter, trade-in desk, timeline, or any questions."></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-gold" type="submit" id="signup-submit">Sign Up My Bookstore</button>
+            </div>
+            <p class="signup-fine">Fields marked * are required. Submitting this form does not create an account or charge you anything.</p>
+            <div id="signup-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="signup-next" aria-labelledby="next-title">
+          <img class="emblem" src="../assets/img/cypressbound-emblem.svg" width="56" height="56" alt="" decoding="async">
+          <h2 id="next-title">What happens next</h2>
+          <ol>
+            <li><strong>Setup &amp; workflow review.</strong> Our onboarding specialist reviews your bookstore setup, current POS or inventory system, and counter workflow.</li>
+            <li><strong>A tailored onboarding plan.</strong> We follow up with a plan for your store, including your 14-day free trial during early access.</li>
+            <li><strong>No surprise hardware lock-in.</strong> Keep your existing card reader; CypressBound checkout is payment-agnostic.</li>
+            <li><strong>Locked Founder pricing.</strong> $49/month or $499/year after your free trial.</li>
+          </ol>
+          <span class="price-pill">$49/mo or $499/yr · Founder pricing</span>
+          <p style="margin-top:18px;color:#E3ECE6;font-size:0.92rem">Prefer to talk first? Email <a href="mailto:info@rampartvigilancepublishing.com" style="color:inherit">info@rampartvigilancepublishing.com</a> or call <a href="tel:+12104525413" style="color:inherit">(210) 452-5413</a>.</p>
+        </aside>
+      </div>
+      <p id="enterprise-pedigree" style="margin-top:28px"><strong>CypressBound</strong> is <strong>Division 1 (RVP Technologies)</strong> of <strong><a href="https://rampartvigilancepublishing.com/">Rampart Vigilance Publishing LLC</a> (TX SOS File #805847716)</strong>, built and battle-tested every day inside our own brick-and-mortar bookstore, <strong>The Printed Page</strong>, at <strong>610 Highway 39, Unit B, Ingram, TX 78025</strong>.</p>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="../index.html" aria-label="CypressBound home">
+          <img class="brand-logo" src="../assets/img/cypressbound-wordmark-light.svg" width="803" height="160" alt="" decoding="async">
+        </a>
+        <div class="footer-parent">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/rvp-logo-dark-480.webp">
+            <img src="../assets/img/rvp-logo-dark-480.png" width="480" height="351" alt="Rampart Vigilance Publishing" loading="lazy" decoding="async">
+          </picture>
+          <p><strong>Division 1 — RVP Technologies</strong><br>A Rampart Vigilance Publishing LLC company<br>TX SOS File #805847716</p>
+        </div>
+        <p style="margin-top:12px;max-width:34ch;color:#D8E2DC">Modern bookstore software built in the Texas Hill Country for independent new and used bookshops.</p>
+        <p style="color:#D8E2DC;font-size:0.9rem">Flagship Store: <strong>The Printed Page</strong><br>610 Highway 39, Unit B, Ingram, TX 78025</p>
+      </div>
+      <div>
+        <h2 class="heading-style-h4">Platform</h2>
+        <ul>
+          <li><a href="../tour/index.html">Product Tour</a></li>
+          <li><a href="../payments/index.html">Checkout &amp; Payments</a></li>
+          <li><a href="../pricing/index.html">Pricing &amp; 14-Day Trial</a></li>
+          <li><a href="../security/index.html">Security &amp; Data Ownership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="heading-style-h4">Resources</h2>
+        <ul>
+          <li><a href="../case-studies/the-printed-page/index.html">The Printed Page Flagship</a></li>
+          <li><a href="../help/index.html">Help Center</a></li>
+          <li><a href="../help/counter-cheat-sheet.html">Counter Cheat Sheet</a></li>
+          <li><a href="../press/index.html">Press &amp; Brand Kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="heading-style-h4">Get Started</h2>
+        <ul>
+          <li><a href="/signup/">Bookstore Sign-Up</a></li>
+          <li><a href="../pricing/index.html#waitlist">Join Waitlist</a></li>
+          <li><a href="mailto:info@rampartvigilancepublishing.com">info@rampartvigilancepublishing.com</a></li>
+          <li><a href="tel:+12104525413">(210) 452-5413</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="footer-legal-links" aria-label="Legal">
+      <a href="../terms.html">Terms of Service</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../refunds.html">Cancellation &amp; Refunds</a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© 2026 Rampart Vigilance Publishing LLC (TX SOS File #805847716). All rights reserved. · <a href="https://rampartvigilancepublishing.com/ventures.html" rel="noopener">RVP Venture Studio</a></span>
+      <span>Built in Ingram, Texas · Independent Bookstore Platform</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script>
+(function () {
+  "use strict";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxNCvtB_huo8GehZCzDOKTI5ZogFwMdXgVcV9nU3o3Wfp7kby8D3Ohx10YoLQNWoiwg/exec";
+  var TIMEOUT_MS = 30000;
+  var form = document.getElementById("signup-form");
+  if (!form) return;
+  var status = document.getElementById("signup-status");
+  var confirmCard = document.getElementById("signup-confirm");
+  var refEl = document.getElementById("signup-ref");
+  var btn = document.getElementById("signup-submit");
+  var label = btn ? btn.textContent : "";
+
+  function val(name) {
+    var el = form.querySelector('[name="' + name + '"]');
+    return el ? String(el.value || "").trim() : "";
+  }
+  function show(text, isError) {
+    status.textContent = text;
+    status.classList.add("is-visible");
+    status.classList.toggle("is-error", !!isError);
+  }
+  function busy(on) {
+    if (!btn) return;
+    btn.disabled = on;
+    btn.textContent = on ? "Sending\u2026" : label;
+  }
+  function focusField(name) {
+    var el = form.querySelector('[name="' + name + '"]');
+    if (el) el.focus();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var store = val("store_name");
+    var contact = val("owner_contact_name");
+    var email = val("email");
+    if (!store || !contact || !email) {
+      show("Please enter your bookstore name, the owner or contact name, and your email address.", true);
+      focusField(!store ? "store_name" : (!contact ? "owner_contact_name" : "email"));
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      show("Please enter a valid email address.", true);
+      focusField("email");
+      return;
+    }
+    if (val("website_hp")) return; /* honeypot: silently ignore bots */
+
+    var planEl = form.querySelector('input[name="plan_interest"]:checked');
+    var payload = {
+      form_type: "cypressbound_store_signup",
+      store_name: store,
+      owner_contact_name: contact,
+      email: email,
+      phone: val("phone"),
+      city_state: val("city_state"),
+      website_socials: val("website_socials"),
+      current_pos_inventory: val("current_pos_inventory"),
+      approx_title_count: val("approx_title_count"),
+      plan_interest: planEl ? planEl.value : "$49/mo",
+      notes: val("notes"),
+      source: "cypressbound-signup",
+      website_hp: ""
+    };
+
+    busy(true);
+    show("Sending your bookstore sign-up\u2026", false);
+
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, TIMEOUT_MS);
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    };
+    if (controller) opts.signal = controller.signal;
+
+    fetch(ENDPOINT, opts)
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        clearTimeout(timer);
+        busy(false);
+        if (res && res.ok) {
+          var ref = res.ref_id || res.id || res.submission_id || "";
+          form.reset();
+          form.hidden = true;
+          status.classList.remove("is-visible");
+          refEl.textContent = ref || "Received";
+          confirmCard.classList.add("is-visible");
+          confirmCard.focus();
+        } else {
+          show("We couldn't save your sign-up" + (res && res.message ? ": " + res.message : ".") + " Please check your details and try again, or email info@rampartvigilancepublishing.com.", true);
+        }
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        busy(false);
+        show("We couldn't send your sign-up right now. Please check your connection and try again in a moment, or email info@rampartvigilancepublishing.com.", true);
+      });
+  });
+})();
+</script>
+</body>
+</html>
