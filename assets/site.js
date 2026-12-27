@@ -1,4 +1,4 @@
-/* CypressBound marketing site — mobile nav, tour tabs, hex copy, inquiry form mailto helper. */
+/* CypressBound marketing site — mobile nav, tour tabs, hex copy, early-access waitlist. */
 (function () {
   "use strict";
 
@@ -87,38 +87,120 @@
     });
   });
 
-  /* Demo & Waitlist inquiry form -> opens pre-filled email to info@rampartvigilancepublishing.com */
+  /* Early-access waitlist form: posts to the Entity 1 intake endpoint and confirms on-page. */
   var wl = document.getElementById("waitlist-form");
   if (wl) {
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbzJDhVBKsLFa7IrHYxlxZmoR4itJIwOliiT9ninWQSFAZEYT2Ic3WWeB3zKNHbTrdZQ/exec";
+    var TIMEOUT_MS = 20000;
+    var status = document.getElementById("waitlist-status");
+    var submitBtn = wl.querySelector('button[type="submit"]');
+    var submitLabel = submitBtn ? submitBtn.textContent : "";
+
+    function val(name) {
+      var el = wl.querySelector('[name="' + name + '"]');
+      return el ? String(el.value || "").trim() : "";
+    }
+    function show(text, isError) {
+      if (!status) return;
+      status.textContent = "";
+      status.appendChild(document.createTextNode(text));
+      status.classList.add("is-visible");
+      status.style.borderColor = isError ? "#9E1B24" : "";
+    }
+    function ticketId() {
+      var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      var out = "";
+      var buf = new Uint32Array(4);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(buf);
+      else for (var i = 0; i < 4; i++) buf[i] = Math.floor(Math.random() * 4294967296);
+      for (var j = 0; j < 4; j++) out += chars.charAt(buf[j] % chars.length);
+      return "CB-" + out;
+    }
+    function busy(on) {
+      if (!submitBtn) return;
+      submitBtn.disabled = on;
+      submitBtn.textContent = on ? "Sending\u2026" : submitLabel;
+    }
+
     wl.addEventListener("submit", function (e) {
       e.preventDefault();
-      var store = (wl.querySelector('[name="store"]') || {}).value || "";
-      var contact = (wl.querySelector('[name="contact"]') || {}).value || "";
-      var email = (wl.querySelector('[name="email"]') || {}).value || "";
-      var city = (wl.querySelector('[name="city"]') || {}).value || "";
-      var mix = (wl.querySelector('[name="mix"]') || {}).value || "";
-      var notes = (wl.querySelector('[name="notes"]') || {}).value || "";
-      var subject = "CypressBound Demo & Trial Inquiry — " + (store || "Independent Bookstore");
-      var body = [
-        "Hello CypressBound Team,",
-        "",
-        "I would like to schedule a walkthrough or start a 14-day trial for our bookstore:",
-        "",
-        "Bookstore Name: " + store,
-        "Contact Name: " + contact,
-        "Email: " + email,
-        "City & State: " + city,
-        "Store Mix: " + mix,
-        "Notes: " + notes,
-        ""
-      ].join("\n");
-      var mailto = "mailto:info@rampartvigilancepublishing.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      var status = document.getElementById("waitlist-status");
-      if (status) {
-        status.innerHTML = 'Your email draft is ready. If your email app did not open automatically, <a href="' + mailto + '">click here to send to info@rampartvigilancepublishing.com</a> or contact <a href="mailto:info@cypressbound.com">info@cypressbound.com</a> for early access.';
-        status.classList.add("is-visible");
+      var store = val("store");
+      var contact = val("contact");
+      var email = val("email");
+      var city = val("city");
+      var mix = val("mix");
+      var notes = val("notes");
+
+      if (!store || !contact || !email) {
+        show("Please enter your bookstore name, your name, and your email address.", true);
+        var missing = !store ? "store" : (!contact ? "contact" : "email");
+        var mf = wl.querySelector('[name="' + missing + '"]');
+        if (mf) mf.focus();
+        return;
       }
-      window.location.href = mailto;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        show("Please enter a valid email address.", true);
+        var ef = wl.querySelector('[name="email"]');
+        if (ef) ef.focus();
+        return;
+      }
+      if (val("website_hp")) return; /* honeypot: silently ignore bots */
+
+      var ticket = ticketId();
+      var detail = [
+        "Division: CypressBound",
+        "Source: cypressbound-waitlist",
+        "Client ticket: " + ticket,
+        city ? "City & State: " + city : "",
+        mix ? "Inventory mix: " + mix : "",
+        notes ? "Notes: " + notes : ""
+      ].filter(Boolean).join("\n");
+
+      /* The live Entity 1 endpoint accepts quick_lead; CypressBound tags travel in track, source_page and notes. */
+      var payload = {
+        form_type: "quick_lead",
+        name: contact,
+        email: email,
+        business: store,
+        track: "CypressBound early access",
+        notes: detail,
+        source_page: "cypressbound-waitlist | " + window.location.href.split("#")[0],
+        source: "cypressbound-waitlist",
+        division: "CypressBound",
+        client_ticket: ticket,
+        website_hp: ""
+      };
+
+      busy(true);
+      show("Sending your early-access request\u2026", false);
+
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, TIMEOUT_MS);
+      var opts = {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      };
+      if (controller) opts.signal = controller.signal;
+
+      fetch(ENDPOINT, opts)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          clearTimeout(timer);
+          busy(false);
+          if (res && res.ok) {
+            wl.reset();
+            var ref = res.id ? " Reference: " + res.id + "." : "";
+            show("Thank you, " + contact + "! " + store + " is on the CypressBound early-access list. Your ticket number is " + ticket + "." + ref + " Please keep it for your records.", false);
+          } else {
+            show("We couldn't save your request" + (res && res.message ? ": " + res.message : ".") + " Please check your details and try again.", true);
+          }
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          busy(false);
+          show("We couldn't send your request right now. Please check your connection and try again in a moment.", true);
+        });
     });
   }
 })();
