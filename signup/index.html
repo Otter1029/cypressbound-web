@@ -178,6 +178,13 @@
                 <label class="plan-option"><input type="radio" name="plan_interest" value="$499/yr"> $499/yr Founder annual</label>
               </div>
             </fieldset>
+            <div class="addon-card addon-card--form" id="branding-addon">
+              <span class="addon-kicker">Optional Add-On</span>
+              <h2 class="heading-style-h4 addon-title">Bookstore Branding &amp; Design Services</h2>
+              <p class="addon-sub">Optional add-on fulfilled by Rampart Vigilance Publishing LLC</p>
+              <p class="addon-copy">Logo refresh, custom brand palette, storefront banners, and hands-on storefront setup for independent bookstores.</p>
+              <label class="addon-check" for="su-branding"><input type="checkbox" id="su-branding" name="branding_services" value="yes"> <span>Interested in RVP Branding &amp; Storefront Design Services</span></label>
+            </div>
             <div>
               <label for="su-notes">Notes / Timeline / Questions</label>
               <textarea id="su-notes" name="notes" rows="4" placeholder="Tell us about your counter, trade-in desk, timeline, or any questions."></textarea>
@@ -282,6 +289,24 @@
     var el = form.querySelector('[name="' + name + '"]');
     return el ? String(el.value || "").trim() : "";
   }
+  var ADDON_NOTE = "[Add-on requested: RVP Branding & Storefront Design Services]";
+  function brandingChecked() {
+    var el = form.querySelector('[name="branding_services"]');
+    return !!(el && el.checked);
+  }
+  function notesWithAddon(notes, checked) {
+    notes = String(notes || "").trim();
+    if (!checked) return notes;
+    if (notes.indexOf(ADDON_NOTE) !== -1) return notes;
+    return notes ? notes + "\n" + ADDON_NOTE : ADDON_NOTE;
+  }
+  try {
+    if (new URLSearchParams(window.location.search).get("branding") === "1") {
+      var bEl = form.querySelector('[name="branding_services"]');
+      if (bEl) bEl.checked = true;
+    }
+  } catch (err) {}
+
   function show(text, isError) {
     status.textContent = text;
     status.classList.add("is-visible");
@@ -326,7 +351,8 @@
       current_pos_inventory: val("current_pos_inventory"),
       approx_title_count: val("approx_title_count"),
       plan_interest: planEl ? planEl.value : "$49/mo",
-      notes: val("notes"),
+      branding_services: brandingChecked(),
+      notes: notesWithAddon(val("notes"), brandingChecked()),
       source: "cypressbound-signup",
       website_hp: ""
     };
