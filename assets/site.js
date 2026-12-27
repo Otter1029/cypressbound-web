@@ -115,7 +115,7 @@
       var mailto = "mailto:info@rampartvigilancepublishing.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       var status = document.getElementById("waitlist-status");
       if (status) {
-        status.innerHTML = 'Your email draft is ready. If your email app did not open automatically, <a href="' + mailto + '">click here to send to info@rampartvigilancepublishing.com</a> or open the live platform at <a href="https://cypressbound.apps.grok.bot" target="_blank" rel="noopener">cypressbound.apps.grok.bot</a>.';
+        status.innerHTML = 'Your email draft is ready. If your email app did not open automatically, <a href="' + mailto + '">click here to send to info@rampartvigilancepublishing.com</a> or contact <a href="mailto:info@cypressbound.com">info@cypressbound.com</a> for early access.';
         status.classList.add("is-visible");
       }
       window.location.href = mailto;

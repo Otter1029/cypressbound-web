@@ -496,6 +496,7 @@ img { height: auto; }
 .hero--page h1 { max-width: 20ch; }
 .river-motif { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; z-index: -1; pointer-events: none; opacity: 0.55; }
 .gold-rule { width: 72px; height: 2px; background: var(--cb-gold); border: 0; margin: 0 0 22px; }
+.hero-pricing { margin: 16px 0 0; font-size: 1rem; font-weight: 650; line-height: 1.5; color: #FFFFFF; }
 .hero-note { margin-top: 22px; font-size: 0.86rem; color: #D7E0DA; }
 .hero-note strong { color: #F1E3B8; font-weight: 650; }
 
