@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://cypressbound.com/assets/screenshots/og-cypressbound.png">
 <meta name="theme-color" content="#173B2D">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/cypressbound-emblem.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 
 <script type="application/ld+json">
@@ -63,8 +64,7 @@
 <header class="site-nav">
   <div class="container">
     <a class="wordmark" href="index.html" aria-label="CypressBound home">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c-4.2 4.6-6.4 8.2-6.4 12.1 0 3.6 2.4 6.4 5.4 7.2V29h2v-6.7c3-.8 5.4-3.6 5.4-7.2C22.4 11.2 20.2 7.6 16 3z" fill="#C59B27"/><path d="M16 8.5v13" stroke="#173B2D" stroke-width="1.4" stroke-linecap="round"/></svg>
-      CypressBound
+      <img class="brand-logo" src="assets/img/cypressbound-wordmark-light.svg" width="803" height="160" alt="" decoding="async">
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
     <nav aria-label="Primary">
@@ -85,7 +85,12 @@
 <main id="main">
 
   <section class="hero hero--keynote">
-    <div class="hero-photo" role="img" aria-label="Bald cypress trees lining a Hill Country river"></div>
+    <div class="hero-photo" aria-hidden="true">
+      <picture>
+            <source type="image/webp" srcset="assets/img/cb-hero-bookstore-banner-800.webp 800w, assets/img/cb-hero-bookstore-banner-1280.webp 1280w, assets/img/cb-hero-bookstore-banner-1440.webp 1440w" sizes="100vw">
+            <img src="assets/img/cb-hero-bookstore-banner-1280.jpg" width="1280" height="720" alt="" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
+    </div>
     <svg class="river-motif" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 58 C 180 30, 320 78, 520 50 S 860 22, 1040 54 S 1300 80, 1440 42" fill="none" stroke="#C59B27" stroke-width="1"/><path d="M0 72 C 200 48, 360 88, 560 62 S 900 36, 1100 68 S 1320 86, 1440 56" fill="none" stroke="#C59B27" stroke-width="0.7" opacity="0.6"/><path d="M0 84 C 220 66, 380 92, 600 76 S 940 56, 1140 80 S 1340 92, 1440 72" fill="none" stroke="#F6F2E8" stroke-width="0.6" opacity="0.35"/></svg>
     <div class="container hero-grid">
       <div>
@@ -108,6 +113,12 @@
         <figure class="shot phone"><img src="assets/screenshots/floor-scan-mobile-390.png" alt="CypressBound floor scanning on a mobile phone" decoding="async" width="390" height="844"></figure>
       </div>
     </div>
+    <figure class="hero-mobile-banner">
+      <picture>
+        <source type="image/webp" srcset="assets/img/cb-hero-bookstore-banner-800.webp 800w, assets/img/cb-hero-bookstore-banner-1280.webp 1280w" sizes="92vw">
+        <img src="assets/img/cb-hero-bookstore-banner-1280.jpg" width="1280" height="720" alt="Sunlit independent bookstore interior with tall oak bookshelves, brass pendant lamps, and a wooden checkout counter" loading="eager" decoding="async">
+      </picture>
+    </figure>
   </section>
 
   <section class="section section--tight" aria-label="Key capabilities">
@@ -132,6 +143,12 @@
           <a class="more" href="tour/index.html#floor">Explore Floor Inventory in the tour →</a>
         </div>
         <div class="chapter-media">
+          <figure class="feature-photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/cb-isbn-scan-counter-800.webp 800w, assets/img/cb-isbn-scan-counter-1280.webp 1280w, assets/img/cb-isbn-scan-counter-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 640px">
+            <img src="assets/img/cb-isbn-scan-counter-1280.jpg" width="1280" height="720" alt="Bookseller scanning the barcode on the back of a hardcover book beside a tablet stand and card reader" loading="lazy" decoding="async">
+          </picture>
+          </figure>
           <figure class="shot device">
             <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>CypressBound · Camera &amp; Handheld Scan</span></div>
             <img src="assets/screenshots/camera-scan-desktop.png" alt="CypressBound camera barcode scanner logging books directly into a shelf bay" decoding="async" width="1280" height="900">
@@ -148,6 +165,12 @@
           <a class="more" href="tour/index.html#buyback">See the Buyback Desk in the tour →</a>
         </div>
         <div class="chapter-media">
+          <figure class="feature-photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/cb-trade-in-shelves-800.webp 800w, assets/img/cb-trade-in-shelves-1280.webp 1280w, assets/img/cb-trade-in-shelves-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 640px">
+            <img src="assets/img/cb-trade-in-shelves-1280.jpg" width="1280" height="720" alt="Stacks of hardcover books on oak display tables with potted cypress trees in a sunlit bookstore" loading="lazy" decoding="async">
+          </picture>
+          </figure>
           <figure class="shot device">
             <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>CypressBound · Trade-In &amp; Market Pricing</span></div>
             <img src="assets/screenshots/buyback-market-pricing-desktop.png" alt="CypressBound Trade-in desk showing book condition grading and market price comparisons" decoding="async" width="1280" height="900">
@@ -212,6 +235,72 @@
     </div>
   </section>
 
+  <section class="section compare-section" id="compare" aria-labelledby="compare-title">
+    <div class="container">
+      <div class="compare-head">
+        <span class="eyebrow">Why CypressBound</span>
+        <h2 id="compare-title">Why CypressBound vs. Legacy Bookstore Systems &amp; Generic POS</h2>
+        <p class="lead">Independent bookstores have different needs than a typical retail shop. Here is how CypressBound compares, capability by capability, with traditional desktop or server-based bookstore systems and general-purpose retail point-of-sale software.</p>
+      </div>
+      <div class="table-wrap compare-wrap" role="region" aria-label="CypressBound comparison table" tabindex="0">
+        <table class="compare-table">
+          <caption class="sr-only">Comparison of CypressBound, legacy bookstore systems, and generic retail POS</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature / Capability</th>
+              <th scope="col" class="compare-cb">CypressBound</th>
+              <th scope="col">Legacy Bookstore Systems <small>(desktop / server)</small></th>
+              <th scope="col">Generic Retail POS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Transparent Pricing</th>
+              <td class="compare-cb">Locked Founder pricing: <strong>14 days free, then $49/month or $499/year</strong>. Keep your existing card reader, with $0 hardware lock-in.</td>
+              <td>Often involves setup, maintenance, or support fees, and may be tied to specific hardware.</td>
+              <td>Book and inventory features are often paid add-on modules.</td>
+            </tr>
+            <tr>
+              <th scope="row">ISBN &amp; Barcode Scanning</th>
+              <td class="compare-cb">Cloud-based, offline-resilient scanning by phone camera, USB, or Bluetooth scanner, with one clean beep per book.</td>
+              <td>Desktop or server-based screens, often with longer staff onboarding.</td>
+              <td>Typically no native ISBN book metadata or used-book catalog workflows.</td>
+            </tr>
+            <tr>
+              <th scope="row">Used Books, Trade-Ins &amp; Store Credit</th>
+              <td class="compare-cb">Built-in used-book condition grading, trade-in intake, and a tracked customer store-credit ledger.</td>
+              <td>Used-book workflows can be rigid and harder to tailor to your store's rules.</td>
+              <td>Generally not designed for used books or trade-ins.</td>
+            </tr>
+            <tr>
+              <th scope="row">Wholesale &amp; Special Orders</th>
+              <td class="compare-cb">Ingram wholesale ordering and customer special orders built in.</td>
+              <td>Wholesale ordering often relies on separate tools or manual imports.</td>
+              <td>Typically no Ingram or book-industry wholesale workflows.</td>
+            </tr>
+            <tr>
+              <th scope="row">Online Storefront, Newsletters &amp; Support</th>
+              <td class="compare-cb">Online bookstore storefront, customer newsletters, and an in-app support ticket portal in one suite.</td>
+              <td>Online sales often depend on bolted-on third-party websites.</td>
+              <td>E-commerce is often a separate, disconnected add-on.</td>
+            </tr>
+            <tr>
+              <th scope="row">Bookstore Pedigree</th>
+              <td class="compare-cb">Built by active indie booksellers and battle-tested every day at <strong>The Printed Page</strong> in Ingram, TX.</td>
+              <td>Often designed as enterprise software for a different era of retail.</td>
+              <td>One-size-fits-all retail software built for many kinds of stores.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note">Comparisons describe common patterns across each category of software, not any single product. Features and pricing vary by vendor and plan.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:18px">
+        <a class="btn btn-gold" href="/pricing/#waitlist">Join Early Access</a>
+        <a class="btn btn-outline" href="pricing/index.html">See Founder Pricing</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--green proof-band" id="flagship">
     <svg class="river-motif" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 58 C 180 30, 320 78, 520 50 S 860 22, 1040 54 S 1300 80, 1440 42" fill="none" stroke="#C59B27" stroke-width="1"/><path d="M0 72 C 200 48, 360 88, 560 62 S 900 36, 1100 68 S 1320 86, 1440 56" fill="none" stroke="#C59B27" stroke-width="0.7" opacity="0.6"/></svg>
     <div class="container proof-grid">
@@ -226,7 +315,14 @@
           <a class="btn btn-light" href="/pricing/#waitlist">Join Early Access</a>
         </div>
       </div>
-      <div class="card" style="background:rgba(255,255,255,0.08);border-color:rgba(197,155,39,0.45);color:#F6F2E8">
+      <div class="card flagship-card" style="background:rgba(255,255,255,0.08);border-color:rgba(197,155,39,0.45);color:#F6F2E8">
+        <figure class="flagship-logo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/tpp-logo-800.webp">
+            <img src="assets/img/tpp-logo-800.png" width="800" height="393" alt="The Printed Page — Where stories reside" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Built &amp; Battle-Tested at The Printed Page (Ingram, TX)</figcaption>
+        </figure>
         <h3 style="color:#F6F2E8">Built for Real Indie Bookshops</h3>
         <ul style="margin:0;padding-left:18px;color:#E3ECE6">
           <li>Used, new, and vintage inventory in one catalog</li>
@@ -260,9 +356,15 @@
     <div class="footer-grid">
       <div>
         <a class="wordmark" href="index.html" aria-label="CypressBound home">
-          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c-4.2 4.6-6.4 8.2-6.4 12.1 0 3.6 2.4 6.4 5.4 7.2V29h2v-6.7c3-.8 5.4-3.6 5.4-7.2C22.4 11.2 20.2 7.6 16 3z" fill="#C59B27"/><path d="M16 8.5v13" stroke="#173B2D" stroke-width="1.4" stroke-linecap="round"/></svg>
-          CypressBound
+          <img class="brand-logo" src="assets/img/cypressbound-wordmark-light.svg" width="803" height="160" alt="" decoding="async">
         </a>
+        <div class="footer-parent">
+          <picture>
+            <source type="image/webp" srcset="assets/img/rvp-logo-dark-480.webp">
+            <img src="assets/img/rvp-logo-dark-480.png" width="480" height="351" alt="Rampart Vigilance Publishing" loading="lazy" decoding="async">
+          </picture>
+          <p><strong>Division 1 — RVP Technologies</strong><br>A Rampart Vigilance Publishing LLC company<br>TX SOS File #805847716</p>
+        </div>
         <p style="margin-top:12px;max-width:34ch;color:#D8E2DC">Modern bookstore software built in the Texas Hill Country for independent new and used bookshops.</p>
         <p style="color:#D8E2DC;font-size:0.9rem">Flagship Store: <strong>The Printed Page</strong><br>610 Highway 39, Unit B, Ingram, TX 78025</p>
       </div>
