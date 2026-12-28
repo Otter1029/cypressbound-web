@@ -38,6 +38,42 @@
 .es-consent { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; }
 .es-consent input { width: 22px; height: 22px; margin: 3px 0 0; flex-shrink: 0; accent-color: var(--cb-green); }
 @media (max-width: 900px) { .es-features, .es-price-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Trial form: reuse the styles defined inline on /signup/. */
+#prueba-gratis .signup-layout { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 960px; }
+  .signup-card { background: #fff; border: 1px solid var(--cb-border); border-top: 3px solid var(--cb-gold); border-radius: var(--cb-radius); padding: 30px; box-shadow: var(--cb-shadow); min-width: 0; }
+  .signup-form { display: grid; gap: 16px; position: relative; }
+  .signup-form .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+  .signup-form label, .signup-form legend { display: block; font-weight: 650; font-size: 0.9rem; color: var(--cb-green); margin-bottom: 5px; }
+  .signup-form .req { color: #9E1B24; }
+  .signup-form input[type="text"], .signup-form input[type="email"], .signup-form input[type="tel"], .signup-form select, .signup-form textarea {
+    box-sizing: border-box; width: 100%; max-width: 100%; font: inherit; padding: 11px 13px; border: 1px solid var(--cb-border-strong); border-radius: 8px; background: #FBFAF6; color: var(--cb-ink);
+  }
+  .signup-form input:focus-visible, .signup-form select:focus-visible, .signup-form textarea:focus-visible { outline: 3px solid rgba(197,155,39,0.55); outline-offset: 1px; }
+  .signup-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .plan-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; }
+  .plan-option { display: flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 12px 14px; border: 1.5px solid var(--cb-border-strong); border-radius: 10px; background: #FBFAF6; cursor: pointer; color: var(--cb-ink) !important; font-weight: 600 !important; }
+  .plan-option:has(input:checked) { border-color: var(--cb-gold); background: var(--cb-gold-tint); box-shadow: 0 0 0 1px var(--cb-gold); }
+  .plan-option input { width: 18px; height: 18px; accent-color: #173B2D; flex: none; }
+  .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .signup-fine { font-size: 0.86rem; color: var(--cb-muted); margin: 0; }
+#prueba-gratis .signup-form > * { min-width: 0; }
+#prueba-gratis .signup-form label { line-height: 1.45; }
+#prueba-gratis .signup-form legend { margin-bottom: 10px; padding: 0; }
+#prueba-gratis .signup-form textarea { display: block; min-height: 112px; resize: vertical; }
+#prueba-gratis .signup-form .es-consent { display: flex; font-weight: 400; font-size: 0.95rem; margin: 0; padding: 14px 16px; border-radius: 8px; background: var(--cb-cream, #F6F2E8); }
+#prueba-gratis .signup-form .es-consent input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--cb-green); }
+#prueba-gratis .signup-form .hp-field { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+#prueba-gratis .signup-form #es-submit { padding: 13px 26px; font-weight: 700; }
+#es-status { margin-top: 0; }
+#es-status.is-error { background: #FBEAEA; border-color: #9E1B24; color: #7A1219; }
+@media (max-width: 640px) {
+  #prueba-gratis .signup-form .row-2, #prueba-gratis .plan-options { grid-template-columns: minmax(0, 1fr); }
+  #prueba-gratis .signup-form input[type="text"], #prueba-gratis .signup-form input[type="email"], #prueba-gratis .signup-form input[type="tel"], #prueba-gratis .signup-form select, #prueba-gratis .signup-form textarea { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  #prueba-gratis .signup-card { padding: 20px 16px; }
+  #prueba-gratis .signup-form .btn { width: 100%; white-space: normal; }
+}
 </style>
 </head>
 <body>
@@ -149,7 +185,7 @@
       <div class="signup-layout">
         <div class="signup-card">
           <form id="formulario-prueba" class="signup-form" novalidate>
-            <div class="hp-field" aria-hidden="true">
+            <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
               <label for="es-website-hp">Deje este campo vacío</label>
               <input id="es-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off">
             </div>
