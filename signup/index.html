@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Bookstore Sign-Up · CypressBound Early Access</title>
 <meta name="description" content="Sign up your independent bookstore for CypressBound early access. Locked Founder pricing: 14 days free, then $49/month or $499/year. No hardware lock-in.">
 <link rel="canonical" href="https://cypressbound.com/signup/">
@@ -38,7 +40,7 @@
   .plan-option { display: flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 12px 14px; border: 1.5px solid var(--cb-border-strong); border-radius: 10px; background: #FBFAF6; cursor: pointer; color: var(--cb-ink) !important; font-weight: 600 !important; }
   .plan-option:has(input:checked) { border-color: var(--cb-gold); background: var(--cb-gold-tint); box-shadow: 0 0 0 1px var(--cb-gold); }
   .plan-option input { width: 18px; height: 18px; accent-color: #173B2D; flex: none; }
-  .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
   .signup-next { background: var(--cb-green); color: #F6F2E8; border: 1px solid rgba(197,155,39,0.45); border-radius: var(--cb-radius); padding: 26px; min-width: 0; }
   .signup-next h2 { color: #F6F2E8; font-size: 1.35rem; }
   .signup-next ol { padding-left: 20px; margin: 12px 0 0; display: grid; gap: 12px; }
@@ -401,5 +403,6 @@
   });
 })();
 </script>
+<script src="../assets/submit-guard.js" defer></script>
 </body>
 </html>

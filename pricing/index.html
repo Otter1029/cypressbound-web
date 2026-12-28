@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>CypressBound Pricing | 14-Day Free Trial</title>
 <meta name="description" content="Start a 14-day free trial of CypressBound in 5 minutes, then keep Founder pricing at $49/month or $499/year. No long-term contracts or processor lock-in.">
 <link rel="canonical" href="https://cypressbound.com/pricing/">
@@ -201,7 +203,7 @@
         <h2>Schedule a walkthrough or lock in Founder pricing at $49/month or $499/year.</h2>
         <p>Fill out the details below and we will add your bookstore to the early-access list. You will see a confirmation with your ticket number right here on this page. Zero commitment and no spam. Joining the waitlist does not create an account; our team will contact you when your early-access trial is ready.</p>
         <form id="waitlist-form" class="form-grid" style="display:grid;gap:14px;margin-top:18px;position:relative" novalidate>
-          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="wl-website-hp">Leave this field empty</label><input id="wl-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off"></div>
+          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"><label for="wl-website-hp">Leave this field empty</label><input id="wl-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off"></div>
           <div>
             <label for="wl-store" style="display:block;font-weight:600;margin-bottom:4px">Bookstore Name</label>
             <input id="wl-store" name="store" type="text" required placeholder="e.g., Riverbend Books" style="width:100%;padding:11px 13px;border:1px solid var(--cb-border-strong);border-radius:8px;font:inherit">
@@ -312,5 +314,6 @@
 </footer>
 <script src="../assets/site.js" defer></script>
 
+<script src="../assets/submit-guard.js" defer></script>
 </body>
 </html>
