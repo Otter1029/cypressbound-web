@@ -1,6 +1,6 @@
 # CypressBound
 
-> CypressBound is modern bookstore software for independent new and used bookstores, built by Rampart Vigilance Publishing LLC (Texas SOS File #805847716) and floor-tested daily at its flagship store, The Printed Page, 610 Highway 39, Unit B, Ingram, TX 78025.
+> CypressBound is modern bookstore software for independent new and used bookstores, built by Rampart Vigilance Publishing LLC (Texas SOS File #805847716) and being built and piloted at its flagship store, The Printed Page, 610 Highway 39, Unit B, Ingram, TX 78025.
 
 ## Early Access & Contact
 
@@ -8,7 +8,7 @@
 - Early Access Waitlist (14-Day Free Trial by invitation): https://cypressbound.com/pricing/#waitlist
 - Contact & Walkthrough Requests: info@rampartvigilancepublishing.com
 - Phone: (210) 452-5413
-- Flagship Bookstore: The Printed Page · 610 Highway 39, Unit B, Ingram, TX 78025
+- Flagship pilot store: The Printed Page · 610 Highway 39, Unit B, Ingram, TX 78025
 
 ## Founder Pricing
 
@@ -32,7 +32,8 @@
 - https://cypressbound.com/payments/ — Payment-agnostic checkout, split tender, gift cards & accounting exports
 - https://cypressbound.com/pricing/ — 14-day free trial, Founder pricing ($49/month or $499/year) & walkthrough inquiry
 - https://cypressbound.com/security/ — Store data ownership, privacy & security standards
-- https://cypressbound.com/case-studies/the-printed-page/ — Flagship store story (The Printed Page, Ingram, TX)
+- https://cypressbound.com/es/ — Spanish overview and 14-day trial request
+- https://cypressbound.com/case-studies/the-printed-page/ — Flagship pilot store (The Printed Page, Ingram, TX)
 - https://cypressbound.com/help/ — Bookstore staff Help Center & printable Counter Cheat Sheet
 - https://cypressbound.com/press/ — Brand colors, typography & press facts
 
