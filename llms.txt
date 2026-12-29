@@ -22,7 +22,7 @@
 4. **Customizable Used-Book Buyback & Smart AI Pricing/Reorder Guidance** — Configure store-specific buyback rules by category and condition (Like New, Very Good, Good) with AI-assisted pricing, reorder suggestions, dead-stock markdown queues, and printable store-credit receipts.
 5. **Used & New Inventory + Multi-Location Control** — Track new, used, and vintage inventory, identify slow-moving titles for markdowns, get reorder guidance, and transfer stock across locations.
 6. **Clean Accounting Exports** — Preview and download balanced daily journal spreadsheets (book sales, sales tax payable, gift card deferred liability) ready for QuickBooks Online, Xero, or your bookkeeper.
-7. **Self-Serve 5-Minute Onboarding & 14-Day Free Trial** — Create a private store workspace, set local sales tax and buyback rules, and start scanning in minutes with no long-term contract.
+7. **Early Access & 14-Day Free Trial** — Join early access and we'll help you set up your store, with no long-term contract.
 8. **Community Fundraisers & Private Storefront Assistant** — Track local campaigns and answer shopper questions about store hours and public stock 24/7 while keeping store margins and customer records private.
 
 ## Key Pages
